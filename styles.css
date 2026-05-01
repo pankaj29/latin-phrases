@@ -54,6 +54,76 @@ header h1 em {
   font-style: italic;
 }
 
+/* ── Phrase of the Day ────────────────────────────────── */
+#potd {
+  background: linear-gradient(135deg, #2a2118 0%, var(--ink) 100%);
+  border-bottom: 3px solid var(--gold);
+  padding: 40px 24px;
+}
+
+.potd-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.potd-label {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.potd-phrase {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: normal;
+  font-style: italic;
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.potd-translation {
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--gold-lt);
+  margin-bottom: 14px;
+}
+
+.potd-usage {
+  font-size: 0.9rem;
+  color: #a09080;
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 0 auto 20px;
+}
+
+.potd-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.potd-category {
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 4px;
+  opacity: 0.8;
+}
+
+.potd-date {
+  font-size: 0.78rem;
+  color: #6a5f52;
+  font-style: italic;
+}
+
 /* ── Controls ─────────────────────────────────────────── */
 .controls {
   background: var(--stone);
@@ -235,7 +305,7 @@ footer {
 /* ── Print / PDF ──────────────────────────────────────── */
 @media print {
   header { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .controls, footer, .pdf-btn { display: none !important; }
+  .controls, footer, .pdf-btn, #potd { display: none !important; }
   .meta-bar { display: none; }
 
   body { background: #fff; }

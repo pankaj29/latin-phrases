@@ -56,5 +56,19 @@ document.getElementById('download-pdf').addEventListener('click', () => {
   window.print();
 });
 
+// Phrase of the Day — deterministic by calendar date, same for all visitors
+function renderPotd() {
+  const now = new Date();
+  const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+  const p = phrases[dayOfYear % phrases.length];
+
+  document.querySelector('.potd-phrase').textContent = p.phrase;
+  document.querySelector('.potd-translation').textContent = p.translation;
+  document.querySelector('.potd-usage').textContent = p.usage;
+  document.querySelector('.potd-category').textContent = p.category;
+  document.querySelector('.potd-date').textContent = now.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+}
+
 // Initial render
 render(phrases);
+renderPotd();
